@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaArrowLeft, FaCheckCircle } from 'react-icons/fa';
-import { Tier } from '@/data/membershipTiers';
+import { membershipSignupUrl, Tier } from '@/data/membershipTiers';
 import { useRef } from 'react';
 
 export default function TierDetails({ tier }: { tier: Tier }) {
@@ -94,9 +94,12 @@ export default function TierDetails({ tier }: { tier: Tier }) {
                     </div>
 
                     <div className="mt-12 text-center">
-                        <button className="bg-primary hover:bg-primary-dark text-white text-xl font-bold py-4 px-12 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
-                            Join Now
-                        </button>
+                        <a href={membershipSignupUrl} className="inline-block bg-primary hover:bg-primary-dark text-white text-xl font-bold py-4 px-12 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                            Join on Zeffy
+                        </a>
+                        <p className="mt-4 text-gray-600">
+                            Choose {tier.title} and your monthly or annual option on Zeffy.
+                        </p>
                     </div>
                 </motion.div>
             </div>

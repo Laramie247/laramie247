@@ -1,5 +1,5 @@
 import TierCard from "@/components/TierCard";
-import { tiers } from "@/data/membershipTiers";
+import { membershipSignupUrl, tiers } from "@/data/membershipTiers";
 
 export default function MembershipPage() {
     return (
@@ -10,8 +10,15 @@ export default function MembershipPage() {
                         Join the Laramie247 Community
                     </h1>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                        Support local media and get exclusive benefits with our membership tiers.
-                        Choose the level that&apos;s right for you and help keep Laramie&apos;s voice strong.
+                        Become a Laramie247 member and stay close to what&apos;s happening in Laramie.
+                        Your membership helps share local events, highlight neighborhood stories,
+                        and connect residents, organizers, and small businesses.
+                    </p>
+                    <a href={membershipSignupUrl} className="inline-block mt-6 bg-primary hover:bg-primary-dark text-white text-lg font-bold py-3 px-8 rounded-full transition-colors">
+                        Choose a Membership on Zeffy
+                    </a>
+                    <p className="mt-4 text-gray-600">
+                        View current membership prices and benefits on Zeffy and sign up there.
                     </p>
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">

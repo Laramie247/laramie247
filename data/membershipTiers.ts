@@ -16,6 +16,9 @@ export interface Tier {
     heroImage: string;
 }
 
+export const membershipSignupUrl = "https://www.zeffy.com/en-US/ticketing/laramie247-incs-memberships";
+
+// Membership prices, descriptions, and benefits follow the Zeffy signup page above.
 export const tiers: Tier[] = [
     {
         title: "General Member",
@@ -83,7 +86,7 @@ export const tiers: Tier[] = [
             },
             {
                 title: "Studio Time + Gear",
-                description: "Monthly access to Blackmagic Design equipment and discounted rates from our staff to film your show"
+                description: "Monthly access to production equipment and discounted rates from our staff to film your show"
             },
             {
                 title: "Swag Pack",
@@ -91,7 +94,7 @@ export const tiers: Tier[] = [
             },
             {
                 title: "On-Air Shout-Out",
-                description: "Your name or local business featured in the credits of Laramie247 productions"
+                description: "Your name or local business featured in the credits of all Laramie247 productions"
             },
             {
                 title: "Free Access",
@@ -106,7 +109,7 @@ export const tiers: Tier[] = [
         slug: "mountain-visionary",
         price: {
             monthly: "$100/month",
-            yearly: "$1000/year"
+            yearly: "$1,000/year"
         },
         benefits: [
             {
@@ -114,20 +117,16 @@ export const tiers: Tier[] = [
                 description: "plus"
             },
             {
-                title: "Invited to all quarterly round-table",
-                description: "on the range meetings"
+                title: "Invited to join all quarterly round-table meetings",
+                description: ""
             },
             {
                 title: "Programming Selection",
-                description: "Giving an opportunity to select the next quarter's programming schedule"
+                description: "Giving an opportunity to help select the next quarter's programming schedule"
             },
             {
                 title: "Name on Legendary Jackalope Plaque",
                 description: ""
-            },
-            {
-                title: "Seat at our annual Wyoming style cookout",
-                description: "honoring top supporters"
             }
         ],
         detailedDescription: "The pinnacle of support. As a Mountain Visionary, you help shape the strategic direction of Laramie247. Join us for high-level discussions, diverse programming selections, and exclusive events. Your legacy will be immortalized on our Legendary Jackalope Plaque.",
