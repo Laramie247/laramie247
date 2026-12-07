@@ -16,7 +16,7 @@ export default function Hero() {
                         </p>
                         <div className="flex flex-row gap-4 justify-center md:justify-start">
                             <Link
-                                href="/live"
+                                href="https://rtmp.laramie247.com/watch/laramie247"
                                 className="flex-1 max-w-[200px] bg-accent hover:bg-accent-hover text-white px-4 sm:px-8 py-3 rounded-full font-semibold transition-colors duration-300 flex items-center justify-center text-sm sm:text-base"
                             >
                                 Watch Now
