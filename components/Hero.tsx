@@ -30,7 +30,7 @@ export default function Hero() {
                         </div>
                         <div className="absolute bottom-6 right-0 md:right-auto md:left-0">
                             <Link
-                                href="https://channelstore.roku.com/details/f8b5e6a0234979a1e45d6528f872fc51:ccea0f52ff39c2fb4536d79122ebe8ac/laramie247"
+                                href="https://my.roku.com/account/add/LARAMIE24X7"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-sm text-gray-300 hover:text-white transition-colors duration-200"
