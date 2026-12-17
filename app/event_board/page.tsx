@@ -1,7 +1,8 @@
 import React from 'react';
 import { events } from '@/data/communityEvents';
 import EventCard from '@/components/EventCard';
-import CommunityCalendar from '@/components/CommunityCalendar';
+// Calendar section below is turned off; uncomment this import together with it.
+// import CommunityCalendar from '@/components/CommunityCalendar';
 
 const EventBoardPage: React.FC = () => {
     return (
