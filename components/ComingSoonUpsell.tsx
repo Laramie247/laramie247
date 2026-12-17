@@ -19,10 +19,10 @@ const ComingSoonUpsell: React.FC<ComingSoonUpsellProps> = ({ title, tagline }) =
                     <FaCrown className="text-3xl text-yellow-400" />
                 </div>
 
-                <h2 className="text-3xl md:text-4xl font-black mb-4 tracking-tight">Can't wait?</h2>
+                <h2 className="text-3xl md:text-4xl font-black mb-4 tracking-tight">Can&apos;t wait?</h2>
 
                 <p className="text-lg text-purple-100 max-w-2xl mb-8 leading-relaxed">
-                    We're working hard to bring <span className="font-bold text-white">{title}</span> to you. {tagline} Become a member at the <span className="text-yellow-400 font-bold">Jackalope</span> level to support our team and speed up production!
+                    We&apos;re working hard to bring <span className="font-bold text-white">{title}</span> to you. {tagline} Become a member at the <span className="text-yellow-400 font-bold">Jackalope</span> level to support our team and speed up production!
                 </p>
                 <p className="text-xs text-purple-300 uppercase tracking-widest font-semibold"> Your support powers independent local media</p>
 
