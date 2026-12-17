@@ -15,11 +15,11 @@ export default function Live() {
             <div className="container text-white mx-auto px-4 py-8">
                 <h1 className="text-2xl font-bold mb-4">We&apos;re on Roku!</h1>
                 <p className="mb-4">Check out our channel: <a
-                    href="https://channelstore.roku.com/details/f8b5e6a0234979a1e45d6528f872fc51:ccea0f52ff39c2fb4536d79122ebe8ac/laramie247"
+                    href="https://channelstore.roku.com/details/b008f72a5177aa5e378d62cbb78a571b:e7faa5ab9f9459fa312a86f77bbef637/laramie-24x7"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-red-500 hover:text-red-400 transition-colors duration-200"
-                >Laramie247</a></p>
+                >Laramie 24x7</a></p>
                 <h2 className="text-xl font-semibold mb-4">How to find us on Roku</h2>
                 <ol className="space-y-2 max-w-2xl">
                     <li className="flex gap-2">
@@ -32,11 +32,11 @@ export default function Live() {
                     </li>
                     <li className="flex gap-2">
                         <span className="text-gray-400">3.</span>
-                        <span>Select the &quot;Search&quot; box and type in &quot;Laramie247&quot;</span>
+                        <span>Select the &quot;Search&quot; box and type in &quot;Laramie 24x7&quot;</span>
                     </li>
                     <li className="flex gap-2">
                         <span className="text-gray-400">4.</span>
-                        <span>Select &quot;Laramie247&quot; from the list of search results</span>
+                        <span>Select &quot;Laramie 24x7&quot; from the list of search results</span>
                     </li>
                     <li className="flex gap-2">
                         <span className="text-gray-400">5.</span>
@@ -52,11 +52,11 @@ export default function Live() {
                     </li>
                     <li className="flex gap-2">
                         <span className="text-gray-400">8.</span>
-                        <span>Scroll to the apps on the right of the homepage and scroll down until you see the Laramie247 icon</span>
+                        <span>Scroll to the apps on the right of the homepage and scroll down until you see the Laramie 24x7 icon</span>
                     </li>
                     <li className="flex gap-2">
                         <span className="text-gray-400">9.</span>
-                        <span>Select the Laramie247 icon to launch the channel!</span>
+                        <span>Select the Laramie 24x7 icon to launch the channel!</span>
                     </li>
                 </ol>
             </div>
