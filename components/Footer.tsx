@@ -42,6 +42,13 @@ export default function Footer() {
                         >
                             Privacy Policy
                         </Link>
+                        {' · '}
+                        <Link
+                            href="/terms"
+                            className="underline hover:text-accent/90 transition-colors duration-200"
+                        >
+                            Terms of Service
+                        </Link>
                     </div>
 
                     {/* Social icons - spans 3 columns */}
