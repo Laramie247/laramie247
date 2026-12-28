@@ -1,4 +1,5 @@
 import { FaFacebook, FaYoutube, FaDiscord } from 'react-icons/fa';
+import Link from 'next/link';
 import Logo from '@/components/logo';
 
 const socialLinks = [
@@ -34,6 +35,13 @@ export default function Footer() {
                         © {new Date().getFullYear()} Laramie247 Inc.
                         <br />
                         All rights reserved.
+                        <br />
+                        <Link
+                            href="/privacy"
+                            className="underline hover:text-accent/90 transition-colors duration-200"
+                        >
+                            Privacy Policy
+                        </Link>
                     </div>
 
                     {/* Social icons - spans 3 columns */}
