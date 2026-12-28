@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Contact Us | Laramie 24x7',
-    description: 'Get in touch with Laramie 24x7. We value your feedback and community input.',
+    title: 'Contact Us | Laramie24X7',
+    description: 'Get in touch with Laramie24X7. We value your feedback and community input.',
 };
 
 export default function ContactPage() {

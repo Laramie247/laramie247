@@ -1,7 +1,7 @@
 import LiveStream from '@/components/LiveStream';
 
 export const metadata = {
-    title: 'Live Broadcast | Laramie 24x7',
+    title: 'Live Broadcast | Laramie24X7',
     description: 'Watch our live broadcast streaming from Laramie, Wyoming',
 };
 
