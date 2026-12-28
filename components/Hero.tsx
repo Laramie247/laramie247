@@ -8,6 +8,9 @@ export default function Hero() {
                 <div className="grid md:grid-cols-2 gap-8 items-center h-full py-16 relative">
                     {/* Text Content */}
                     <div className="flex flex-col justify-center text-center md:text-left">
+                        <p className="text-base sm:text-lg md:text-xl font-semibold text-indigo-300 tracking-wide mb-3">
+                            Live &amp; On Demand
+                        </p>
                         <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-primary-light mb-4">
                             Laramie&apos;s Voice. Streaming 24/7
                         </h1>

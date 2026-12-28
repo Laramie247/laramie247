@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Laramie 24x7",
+  title: "Laramie24X7 | Live & On Demand",
   description: "Your source for Laramie news and events",
   icons: {
     icon: [

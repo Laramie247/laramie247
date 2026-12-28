@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 const EFFECTIVE_DATE = 'December 28, 2026';
 
 export const metadata: Metadata = {
-    title: 'Privacy Policy | Laramie 24x7',
+    title: 'Privacy Policy | Laramie24X7',
     description: 'How LARAMIE247 INC collects and uses information on laramie247.com and its online services.',
 };
 

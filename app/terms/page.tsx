@@ -5,7 +5,7 @@ import Link from 'next/link';
 const EFFECTIVE_DATE = 'December 28, 2026';
 
 export const metadata: Metadata = {
-    title: 'Terms of Service | Laramie 24x7',
+    title: 'Terms of Service | Laramie24X7',
     description: 'The terms that apply when you use laramie247.com, our streaming site, Roku channel, ScriptRoom and our other online services.',
 };
 
