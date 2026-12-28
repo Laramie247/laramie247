@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-testtesttest
-## Getting Started
+# laramie247.com
 
-First, run the development server:
+The website for LARAMIE247 INC (Laramie24X7, "Live & On Demand"), a nonprofit community media organization in Laramie, Wyoming.
+
+Built with Next.js 16, React 19 and Tailwind CSS 4. The site is a static export (`output: "export"` in `next.config.js`), so every page is plain HTML built ahead of time.
+
+## Deploying
+
+The site is hosted on Vercel (project `laramie247s-projects/laramie247`). Every merge to `main` deploys automatically, usually within a minute or two. Make changes on a branch and open a pull request.
+
+## Working on the site
+
+Needs Node.js 20 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # local preview at http://localhost:3000
+npm run lint    # check the code
+npm run build   # full static build into the build/ folder
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it is |
+|---|---|
+| `app/` | One folder per page: `about`, `contact`, `event_board`, `live`, `membership`, `privacy`, `terms`. The home page is `app/page.tsx`. |
+| `components/` | Shared parts: navigation, footer, hero, cards, Live Broadcast button. |
+| `data/communityEvents.ts` | Events shown on the Community Event Board. |
+| `data/membershipTiers.ts` | Membership levels, prices and Zeffy sign-up links. |
+| `public/` | Images, logos and favicons. |
+| `lib/googleCalendar.ts` | Google Calendar reader for the community calendar (currently turned off on the Event Board). |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Policy pages
 
-## Learn More
+- Privacy Policy: `app/privacy/page.tsx`
+- Terms of Service: `app/terms/page.tsx`
 
-To learn more about Next.js, take a look at the following resources:
+Each has an `EFFECTIVE_DATE` line at the top. Change it whenever the policy text changes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+support@laramie247.com
