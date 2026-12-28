@@ -30,10 +30,18 @@ export interface CommunityEvent {
     start: Date;
     end: Date;
     link: string;
+    // Set for repeating events (for example a festival every night). The Event
+    // Board shows the next date once, with how many more dates follow.
+    seriesId: string;
+    moreDates: number;
+    lastDate: Date | null;
+    // From the repeating event's own rule, for example "Every day through Jan 31".
+    repeatText: string;
 }
 
 interface GoogleEvent {
     id?: string;
+    recurringEventId?: string;
     summary?: string;
     description?: string;
     location?: string;
@@ -85,7 +93,7 @@ export async function fetchCommunityEvents(signal?: AbortSignal): Promise<Commun
     }
     const data: { items?: GoogleEvent[] } = await response.json();
 
-    return (data.items ?? [])
+    const events = (data.items ?? [])
         .map((item) => ({
             id: item.id ?? '',
             title: item.summary?.trim() || 'Untitled event',
@@ -95,6 +103,73 @@ export async function fetchCommunityEvents(signal?: AbortSignal): Promise<Commun
             start: parseWhen(item.start),
             end: parseWhen(item.end),
             link: item.htmlLink ?? '',
+            seriesId: item.recurringEventId ?? '',
+            moreDates: 0,
+            lastDate: null as Date | null,
+            repeatText: '',
         }))
         .filter((event) => !Number.isNaN(event.start.getTime()));
+
+    // Keep only the next date of each repeating event.
+    const firstOfSeries = new Map<string, CommunityEvent>();
+    const result: CommunityEvent[] = [];
+    for (const event of events) {
+        if (!event.seriesId) {
+            result.push(event);
+            continue;
+        }
+        const first = firstOfSeries.get(event.seriesId);
+        if (!first) {
+            firstOfSeries.set(event.seriesId, event);
+            result.push(event);
+        } else {
+            first.moreDates += 1;
+            first.lastDate = event.start;
+        }
+    }
+
+    // Look up each repeating event's rule once, so the page can say how long it really runs
+    // (the list above only reaches DAYS_AHEAD days).
+    await Promise.all(
+        [...firstOfSeries.values()].map(async (event) => {
+            try {
+                event.repeatText = await fetchRepeatText(event.seriesId, signal);
+            } catch {
+                // Fall back to the "also on N more dates" line.
+            }
+        }),
+    );
+    return result;
+}
+
+const FREQUENCY_TEXT: Record<string, string> = {
+    DAILY: 'Every day',
+    WEEKLY: 'Every week',
+    MONTHLY: 'Every month',
+    YEARLY: 'Every year',
+};
+
+async function fetchRepeatText(seriesId: string, signal?: AbortSignal): Promise<string> {
+    const params = new URLSearchParams({ key: GOOGLE_CALENDAR_API_KEY, timeZone: CALENDAR_TIME_ZONE });
+    const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(COMMUNITY_CALENDAR_ID)}/events/${encodeURIComponent(seriesId)}?${params}`;
+    const response = await fetch(url, { signal });
+    if (!response.ok) return '';
+    const data: { recurrence?: string[] } = await response.json();
+    const rule = (data.recurrence ?? []).find((line) => line.startsWith('RRULE:'));
+    if (!rule) return '';
+
+    const parts = Object.fromEntries(
+        rule.slice('RRULE:'.length).split(';').map((part) => part.split('=') as [string, string]),
+    );
+    const interval = Number(parts.INTERVAL ?? '1');
+    const frequency = interval === 1 ? FREQUENCY_TEXT[parts.FREQ] : '';
+    if (!frequency) return '';
+
+    // UNTIL is either YYYYMMDD or YYYYMMDDTHHMMSSZ.
+    const until = parts.UNTIL?.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})Z)?$/);
+    if (!until) return frequency;
+    const [, y, m, d, hh = '12', mm = '00', ss = '00'] = until;
+    const untilDate = new Date(`${y}-${m}-${d}T${hh}:${mm}:${ss}Z`);
+    const untilText = new Intl.DateTimeFormat('en-US', { timeZone: CALENDAR_TIME_ZONE, month: 'short', day: 'numeric' }).format(untilDate);
+    return `${frequency} through ${untilText}`;
 }

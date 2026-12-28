@@ -16,13 +16,17 @@ const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: CALENDAR_TIME_ZONE, 
 const dayHeading = new Intl.DateTimeFormat('en-US', { timeZone: CALENDAR_TIME_ZONE, weekday: 'long', month: 'long', day: 'numeric' });
 const monthShort = new Intl.DateTimeFormat('en-US', { timeZone: CALENDAR_TIME_ZONE, month: 'short' });
 const dayNumber = new Intl.DateTimeFormat('en-US', { timeZone: CALENDAR_TIME_ZONE, day: 'numeric' });
+const shortDate = new Intl.DateTimeFormat('en-US', { timeZone: CALENDAR_TIME_ZONE, month: 'short', day: 'numeric' });
 const timeOfDay = new Intl.DateTimeFormat('en-US', { timeZone: CALENDAR_TIME_ZONE, hour: 'numeric', minute: '2-digit' });
 
 function whenText(event: CommunityEvent): string {
     if (event.allDay) return 'All day';
     const start = timeOfDay.format(event.start);
     const sameDay = dayKey.format(event.start) === dayKey.format(event.end);
-    if (Number.isNaN(event.end.getTime()) || !sameDay) return start;
+    // Google Calendar needs an end time, so an event with no known end is saved as
+    // 1 minute long. Show only its start time.
+    const noSetEnd = event.end.getTime() - event.start.getTime() <= 60 * 1000;
+    if (Number.isNaN(event.end.getTime()) || !sameDay || noSetEnd) return start;
     return `${start} – ${timeOfDay.format(event.end)}`;
 }
 
@@ -126,6 +130,12 @@ export default function CommunityCalendar() {
                                         <h4 className="font-bold text-gray-900 text-lg leading-snug">{event.title}</h4>
                                         <div className="flex flex-wrap text-sm text-gray-600 mt-1 gap-x-4 gap-y-1">
                                             <span>🕑 {whenText(event)}</span>
+                                            {event.repeatText && <span>🔁 {event.repeatText}</span>}
+                                            {!event.repeatText && event.moreDates > 0 && event.lastDate && (
+                                                <span>
+                                                    🔁 Also on {event.moreDates} more {event.moreDates === 1 ? 'date' : 'dates'} through {shortDate.format(event.lastDate)}
+                                                </span>
+                                            )}
                                             {event.location && (
                                                 <a
                                                     href={mapsLink(event.location)}
