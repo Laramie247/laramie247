@@ -19,10 +19,11 @@ interface TierCardProps {
     };
     benefits: Benefit[];
     imageUrl?: string;
+    imagePosition?: string;
     previousTier?: string;
 }
 
-const TierCard = ({ title, price, benefits, imageUrl, previousTier, slug }: TierCardProps) => {
+const TierCard = ({ title, price, benefits, imageUrl, imagePosition, previousTier, slug }: TierCardProps) => {
     const imageSrc = imageUrl || `https://picsum.photos/seed/${title}/300/`;
 
     return (
@@ -41,6 +42,7 @@ const TierCard = ({ title, price, benefits, imageUrl, previousTier, slug }: Tier
                         alt={title}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-110"
+                        style={{ objectPosition: imagePosition ?? 'center' }}
                         priority
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
