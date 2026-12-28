@@ -104,7 +104,9 @@ export const tiers: Tier[] = [
             }
         ],
         detailedDescription: "Ready to create? The Jackalope Producer tier is for the makers. Gain access to professional equipment and staff support to bring your own vision to life. Wear your support with pride with our exclusive swag pack, and get recognized on-air for your substantial contribution to community media.",
-        heroImage: "/images/tiers/jackalope-producer-hero.png"
+        heroImage: "/images/tiers/jackalope-producer-hero.png",
+        // Keep the jackalope's head and antlers (and the stinger monitor on the card) in view
+        imagePosition: "center 10%"
     },
     {
         title: "Mountain Visionary",
