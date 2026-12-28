@@ -30,6 +30,7 @@ export default function MembershipPage() {
                             price={tier.price}
                             benefits={tier.benefits}
                             imageUrl={tier.heroImage}
+                            imagePosition={tier.imagePosition}
                             previousTier={index > 0 ? tiers[index - 1].title : undefined}
                         />
                     ))}

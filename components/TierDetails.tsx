@@ -31,6 +31,7 @@ export default function TierDetails({ tier }: { tier: Tier }) {
                         alt={tier.title}
                         fill
                         className="object-cover"
+                        style={{ objectPosition: tier.imagePosition ?? 'center' }}
                         priority
                     />
                     <motion.div style={{ opacity }} className="absolute inset-0 bg-black/40" />

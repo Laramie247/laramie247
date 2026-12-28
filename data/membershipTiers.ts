@@ -14,6 +14,8 @@ export interface Tier {
     detailedDescription: string;
     /** Image path relative to public or absolute URL */
     heroImage: string;
+    /** Which part of the image to keep when it is cropped (CSS object-position). Default: center. */
+    imagePosition?: string;
 }
 
 export const membershipSignupUrl = "https://www.zeffy.com/en-US/ticketing/laramie247-incs-memberships";
@@ -130,6 +132,8 @@ export const tiers: Tier[] = [
             }
         ],
         detailedDescription: "The pinnacle of support. As a Mountain Visionary, you help shape the strategic direction of Laramie247. Join us for high-level discussions, diverse programming selections, and exclusive events. Your legacy will be immortalized on our Legendary Jackalope Plaque.",
-        heroImage: "/images/tiers/mountain-visionary-hero.png"
+        heroImage: "/images/tiers/mountain-visionary-hero.png",
+        // Keep the jackalope's antlers in view when the image is cropped
+        imagePosition: "center top"
     }
 ];
